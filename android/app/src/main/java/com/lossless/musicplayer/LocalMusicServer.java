@@ -447,12 +447,12 @@ public class LocalMusicServer {
     }
 
     private JSONObject resolveAudioUrl(String songId, int br) throws Exception {
-        int brNum = br >= 600 ? 999000 : (br >= 300 ? 320000 : (br >= 180 ? 192000 : 128000));
+        int brNum = br >= 600 ? 999 : (br >= 300 ? 320 : (br >= 180 ? 192 : 128));
         JSONObject p = probeAudio("https://api.qijieya.cn/meting/?type=url&id=" + songId + "&br=" + brNum);
         if (p != null) {
             boolean isFlac = p.optBoolean("isFlac", false);
-            p.put("br", isFlac ? 999 : (brNum / 1000));
-            p.put("quality", isFlac ? "flac" : String.valueOf(brNum / 1000));
+            p.put("br", isFlac ? 999 : brNum);
+            p.put("quality", isFlac ? "flac" : String.valueOf(brNum));
             return p;
         }
         JSONObject fb = probeAudio("https://api.injahow.cn/meting/?server=netease&type=url&id=" + songId);

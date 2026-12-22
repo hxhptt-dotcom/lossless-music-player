@@ -1061,7 +1061,7 @@
       const qualities = normalizeQualities(payload);
       if (!qualities.length) throw new Error('暂无可下载音质');
 
-      $('qualityModalTitle').textContent = '选择无损下载音质';
+      $('qualityModalTitle').textContent = '选择下载音质';
       $('qualityModalSub').textContent = `${payload.title || track.title} - ${payload.author || track.artist || ''} · 保存到：${state.settings.downloadDir || ''}`;
       const box = $('qualityOptions');
       box.innerHTML = qualities.map((q, idx) => `
@@ -1115,7 +1115,7 @@
       $('dlCountBadge').textContent = String(state.downloads.length);
       renderActiveDownloads();
       if (state.currentView === 'library' && state.libraryTab === 'downloads') renderLibraryView();
-      toast(`无损下载完成：${record.title}.${record.format.toLowerCase()}`, 'success');
+      toast(`${record.format === 'FLAC' ? '无损' : record.format}下载完成：${record.title}.${record.format.toLowerCase()}`, 'success');
     } catch (err) {
       state.activeDownloads.delete(dlId);
       renderActiveDownloads();

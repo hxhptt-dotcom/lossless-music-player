@@ -454,11 +454,11 @@ final class LocalMusicServer {
     }
 
     private func resolveAudioUrl(songId: String, br: Int) -> [String: Any] {
-        let brNum = br >= 600 ? 999000 : (br >= 300 ? 320000 : (br >= 180 ? 192000 : 128000))
+        let brNum = br >= 600 ? 999 : (br >= 300 ? 320 : (br >= 180 ? 192 : 128))
         if var p = probeAudio(urlStr: "https://api.qijieya.cn/meting/?type=url&id=\(songId)&br=\(brNum)") {
             let isFlac = (p["isFlac"] as? Bool) ?? false
-            p["br"] = isFlac ? 999 : (brNum / 1000)
-            p["quality"] = isFlac ? "flac" : "\(brNum / 1000)"
+            p["br"] = isFlac ? 999 : brNum
+            p["quality"] = isFlac ? "flac" : "\(brNum)"
             return p
         }
         if var fb = probeAudio(urlStr: "https://api.injahow.cn/meting/?server=netease&type=url&id=\(songId)") {

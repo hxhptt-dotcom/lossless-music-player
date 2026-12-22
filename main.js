@@ -306,13 +306,13 @@ async function probeAudioRedirect(url, timeoutMs = 10000) {
 
 async function publicResolveUrl(songId, br = 999) {
   const id = encodeURIComponent(String(songId || ''));
-  const brNum = br >= 600 ? 999000 : (br >= 300 ? 320000 : (br >= 180 ? 192000 : 128000));
+  const brNum = br >= 600 ? 999 : (br >= 300 ? 320 : (br >= 180 ? 192 : 128));
 
-  // Primary: qijieya meting (no-login, full-track real FLAC up to 999000 & 320k)
+  // Primary: qijieya meting (no-login, expects kbps: 999=FLAC, 320/192/128=MP3)
   try {
     const p = await probeAudioRedirect(`https://api.qijieya.cn/meting/?type=url&id=${id}&br=${brNum}`, 9000);
     if (p && p.url) {
-      const estBr = p.isFlac ? 999 : Math.round(brNum / 1000);
+      const estBr = p.isFlac ? 999 : brNum;
       return {
         url: p.url,
         br: estBr,
